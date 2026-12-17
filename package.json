@@ -1,0 +1,31 @@
+{
+  "name": "vortex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "snapshot": "node snapshot.mjs",
+    "test": "tsx tests/science.ts",
+    "replay": "tsx scripts/replay.ts",
+    "test:training": "tsx tests/training.ts",
+    "optimize": "tsx scripts/optimize.ts",
+    "optimization:report": "tsx scripts/optimizationReport.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/asta-sans": "^5.3.1",
+    "maplibre-gl": "^5.24.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

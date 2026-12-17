@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {xy} from '../src/engine/interpolation';
+import {step, type Env} from '../src/engine/physics';
+const a=xy([129.8,35.6]),b=xy([129.81,35.6]);
+const make=(u:number,v:number):Env=>({start:a,end:b,hour:0,weight:35,speedKnots:30,flow:{at:()=>[u,v],bounds:[a[0]-10000,a[1]-10000,a[0]+10000,a[1]+10000]}});
+const calm=step(make(0,0),a,b,10,true)!;
+const cross=step(make(0,6),a,b,10,true)!;
+assert(calm&&cross);
+assert(Math.abs(cross.p[1]-a[1])<1e-8);
+assert(Math.abs(cross.t/calm.t-1.25)<1e-8);
+assert(Math.abs(cross.e/calm.e-1.25)<1e-8);
+assert.equal(step(make(0,10),a,b,10,true),null);
+assert.equal(step(make(-11,0),a,b,10,true),null);
+const head=step(make(-2,0),a,b,10,true)!;
+assert(Math.abs(head.t/calm.t-1.25)<1e-8);
+console.log('Cross-current 6m/s at propulsion 10m/s: track held, forward speed 8m/s, time and energy +25%. Strong currents rejected.');

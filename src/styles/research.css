@@ -1,0 +1,185 @@
+nav > span,
+article header strong {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  color: #9badbd;
+}
+.research {
+  width: calc(100% - clamp(420px, 35vw, 650px));
+  height: 100dvh;
+  position: relative;
+}
+.research canvas {
+  width: 100%;
+  height: 100%;
+}
+article {
+  width: clamp(420px, 35vw, 650px);
+  padding: 22px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #36414b var(--background);
+  font-size: 12px;
+  background: #0e1319;
+}
+.researchTools,
+.researchDial {
+  position: absolute;
+  left: 28px;
+  top: 25px;
+}
+.researchDial {
+  top: auto;
+  bottom: 33px;
+  left: calc((100% - clamp(420px, 35vw, 650px)) / 2 - 55px);
+}
+.legend {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 8px;
+}
+.legend button {
+  border-bottom: 2px solid;
+  padding: 0 0 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.researchTools span {
+  color: var(--eddy);
+}
+.researchTools b {
+  color: var(--hazard);
+}
+.run,
+.params,
+h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.run {
+  margin: 15px 0;
+}
+.params {
+  margin: 15px 0 7px;
+}
+.params label {
+  font-size: 11px;
+  color: #a0afbb;
+  flex: 1;
+  min-width: 0;
+}
+.params input,
+select {
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid #3a4753;
+  font: inherit;
+  color: #dce5ed;
+  padding: 5px;
+}
+.params input {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+}
+.recommend,
+.chart {
+  border-top: 1px solid var(--hairline);
+  margin-top: 13px;
+  padding-top: 10px;
+}
+.recommend strong {
+  font-size: 14px;
+  color: var(--accent);
+}
+article table {
+  margin: 8px 0;
+}
+article h4 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+h4 span {
+  margin-left: 6px;
+}
+article summary {
+  cursor: pointer;
+  color: #a6b6c6;
+  margin-bottom: 6px;
+}
+article details {
+  margin: 10px 0;
+  line-height: 1.8;
+}
+article h3 {
+  margin: 14px 0 8px;
+}
+article svg {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 850px) {
+  nav > span {
+    display: none;
+  }
+  .research {
+    width: 100%;
+    height: 42dvh;
+  }
+  article {
+    top: 42dvh;
+    width: 100%;
+    padding: 13px 16px;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .researchTools {
+    top: 10px;
+    left: 14px;
+  }
+  .researchDial {
+    left: 6px;
+    bottom: calc(58dvh + 7px);
+  }
+  .researchDial .knob {
+    width: 78px;
+  }
+  .researchDial .knob svg {
+    width: 64px;
+  }
+  .research aside {
+    right: 4px;
+    top: 25%;
+  }
+  .researchTools small {
+    font-size: 9px;
+  }
+  .research .legend {
+    gap: 14px;
+    margin-bottom: 1px;
+  }
+  .legend button {
+    font-size: 12px;
+  }
+  .research .knob svg {
+    width: 65px;
+  }
+  .research aside button {
+    height: 29px;
+  }
+  .research aside .north {
+    height: 53px;
+  }
+}
+@media (max-width: 590px) {
+  nav button:nth-child(5) {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+  }
+  .source {
+    word-spacing: 1px;
+  }
+}
